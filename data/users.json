@@ -1,0 +1,42 @@
+[
+  {
+    "id": "admin001",
+    "name": "Admin",
+    "email": "admin@elara.ai",
+    "passwordHash": "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcg7b3XeKeUxWdeS86E36P4/tsO",
+    "isAdmin": true,
+    "createdAt": "2026-08-13T00:00:00.000Z"
+  },
+  {
+    "id": "msq34kj8o1n7r4ulgp",
+    "name": "Aditya Saxena",
+    "email": "adityasaxena7979@gmail.com",
+    "passwordHash": "$2a$10$PTEfh7iBcfnPruzK6oyrgOQmcutf4Eth41cD4sE8/WEK6jEw1k7rS",
+    "isAdmin": false,
+    "createdAt": "2026-08-12T12:48:08.180Z"
+  },
+  {
+    "id": "msq63y7yliwkkqiu61",
+    "name": "Test User",
+    "email": "test@example.com",
+    "passwordHash": "$2a$10$xAknFaV7YEBWe88HJlLhQe8bM5.ND2YXV9wsEvOtTRC5euoBzVMFC",
+    "isAdmin": false,
+    "createdAt": "2026-08-12T14:11:38.110Z"
+  },
+  {
+    "id": "msr9vpepq6vzy4cdkfb",
+    "name": "Test User",
+    "email": "test.qa@test.com",
+    "passwordHash": "$2a$10$VKy5YeUwkO3/CEmBPZSW/OWevuT0ySuonF6KkMVwXxYLHZoss6rSa",
+    "isAdmin": false,
+    "createdAt": "2026-08-13T08:44:58.081Z"
+  },
+  {
+    "id": "msrjvblw9zxsom0verh",
+    "name": "Aditya Admin",
+    "email": "aditya.admin@elara.ai",
+    "passwordHash": "$2a$10$ZHt6F9t84tefpWIB71sjruFAC6eqmqPaYZMdipRoTDTnzAzIkJqKa",
+    "isAdmin": true,
+    "createdAt": "2026-08-13T13:24:36.356Z"
+  }
+]

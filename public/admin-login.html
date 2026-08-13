@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Log In — Elara AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .admin-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="mark">⚙️</div>
+        <span class="name">Elara Admin</span>
+      </div>
+      <h1 class="auth-title">Admin Access</h1>
+      <p class="auth-sub">Log in to the admin panel to manage users and view analytics.</p>
+      <div class="admin-badge">Admin Only</div>
+
+      <div class="auth-error" id="errorBox"></div>
+
+      <form id="loginForm">
+        <div class="field">
+          <label for="email">Admin Email</label>
+          <input type="email" id="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password" />
+        </div>
+        <button class="auth-btn" type="submit" id="submitBtn">Admin Log In</button>
+      </form>
+
+      <div class="auth-switch">
+        Not an admin? <a href="/login.html">User Log In</a> | 
+        <a href="/admin-signup.html">Admin Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const errorBox = document.getElementById('errorBox');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // If already logged in as admin, go to admin dashboard
+  fetch('/api/auth/me-admin').then(r => { 
+    if (r.ok) window.location.href = '/admin-dashboard.html'; 
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Logging in...';
+    try {
+      const res = await fetch('/api/auth/admin-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not log in as admin.');
+      window.location.href = '/admin-dashboard.html';
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Admin Log In';
+    }
+  });
+</script>
+</body>
+</html>
